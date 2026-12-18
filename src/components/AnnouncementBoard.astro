@@ -1,0 +1,207 @@
+---
+import { announcements } from '../data/announcements';
+
+const featured = announcements.slice(0, 3);
+---
+
+<div class="ann-panel" id="announcements" aria-label="公告栏">
+  <div class="ann-top">
+    <span class="window-dots"><i></i><i></i><i></i></span>
+    <span class="mono">公告栏 · ANNOUNCEMENTS</span>
+  </div>
+  <div class="ann-body">
+    <div class="ann-head">
+      <span class="ann-kicker">SERVER NEWS</span>
+      <span class="ann-pill muted">公告栏</span>
+    </div>
+    <h2 class="ann-title">公告栏</h2>
+    <div class="ann-list">
+      {featured.map((announcement) => (
+        <article class:list={['ann-item', { 'is-pinned': announcement.pinned }]}>
+          <div class="ann-item-head">
+            <span class:list={['ann-pill', { muted: !announcement.pinned }]}>{announcement.tag}</span>
+            <span class="ann-date">{announcement.date}</span>
+          </div>
+          <h3>{announcement.title}</h3>
+          <p>{announcement.description}</p>
+        </article>
+      ))}
+    </div>
+    <a class="ann-more" href="/announcements">查看全部公告 <span aria-hidden="true">→</span></a>
+    <div class="ann-footer">
+      <span>服务器地址</span>
+      <strong>mc33.top</strong>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ann-panel {
+    position: relative;
+    width: min(100%, 470px);
+    overflow: hidden;
+    border: 1.5px solid rgba(52, 211, 153, 0.5);
+    border-radius: 22px;
+    background: linear-gradient(155deg, #103326 0%, #0a1f17 48%, #06120e 100%);
+    color: #e8f7f0;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.52), 0 0 52px rgba(52, 211, 153, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .ann-panel::after {
+    content: '';
+    position: absolute;
+    right: -70px;
+    bottom: -90px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.24) 0%, rgba(52, 211, 153, 0) 70%);
+    pointer-events: none;
+  }
+
+  .ann-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 20px;
+    border-bottom: 1px solid rgba(52, 211, 153, 0.24);
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.28) 0%, rgba(52, 211, 153, 0.07) 100%);
+    color: #c8ffe8;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .ann-body {
+    position: relative;
+    z-index: 1;
+    padding: 24px 28px 22px;
+  }
+
+  .ann-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .ann-kicker {
+    color: #8fc8b2;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+  }
+
+  .ann-title {
+    margin: 0 0 18px;
+    padding-left: 14px;
+    border-left: 4px solid #34d399;
+    font-size: 38px;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: #fff;
+  }
+
+  .ann-list {
+    display: grid;
+    gap: 0;
+  }
+
+  .ann-item {
+    padding: 14px 0;
+    border-top: 1px solid rgba(52, 211, 153, 0.16);
+  }
+
+  .ann-item:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .ann-item.is-pinned {
+    margin: 0 -12px 2px;
+    padding: 14px 12px;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-left: 3px solid #34d399;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.1) 0%, rgba(52, 211, 153, 0.02) 100%);
+  }
+
+  .ann-item-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+  }
+
+  .ann-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 10px;
+    color: #06110d;
+    background: #34d399;
+    font-weight: 700;
+  }
+
+  .ann-pill.muted {
+    color: #a8d6c3;
+    background: rgba(255, 255, 255, 0.09);
+    font-weight: 600;
+  }
+
+  .ann-date {
+    color: #86b5a3;
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+
+  .ann-item h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.45;
+  }
+
+  .ann-item.is-pinned h3 {
+    font-size: 18px;
+    color: #fff;
+  }
+
+  .ann-item p {
+    margin: 5px 0 0;
+    color: #a8cbbb;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .ann-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    color: #34d399;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .ann-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(52, 211, 153, 0.18);
+    color: #8fb5a5;
+    font-size: 11px;
+  }
+
+  .ann-footer strong {
+    color: #e8f7f0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { announcements } from '../data/announcements';
+---
+
+<BaseLayout
+  title="公告 · 33生存"
+  description="33生存服务器公告与更新。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>SERVER NEWS</p>
+        <h1>公告</h1>
+        <p>服务器开放、官网更新和玩法调整会放在这里；首页公告栏展示最近三条。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section announcements-section">
+    <div class="container">
+      <div class="announcement-full-list">
+        {announcements.map((announcement) => (
+          <article class:list={['announcement-full-item', { 'is-pinned': announcement.pinned }]}>
+            <div class="announcement-full-head">
+              <span class:list={['announcement-tag', { muted: !announcement.pinned }]}>{announcement.tag}</span>
+              <time class="announcement-date">{announcement.date}</time>
+            </div>
+            <h2>{announcement.title}</h2>
+            <p>{announcement.description}</p>
+          </article>
+        ))}
+      </div>
+      <div class="announcement-back">
+        <a class="button button-ghost button-small" href="/">返回首页</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .announcements-section {
+    padding-top: 20px;
+  }
+
+  .announcement-full-list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .announcement-full-item {
+    padding: 24px 26px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .announcement-full-item.is-pinned {
+    border-color: rgba(52, 211, 153, 0.32);
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.08) 0%, var(--surface) 70%);
+  }
+
+  .announcement-full-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .announcement-tag {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 4px 9px;
+    color: #06110d;
+    background: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .announcement-tag.muted {
+    color: var(--muted);
+    background: var(--bg-soft);
+    font-weight: 600;
+  }
+
+  .announcement-date {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+
+  .announcement-full-item h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+
+  .announcement-full-item p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .announcement-back {
+    margin-top: 22px;
+  }
+</style>

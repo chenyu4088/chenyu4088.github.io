@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const mods = [
+  {
+    name: '自动左键',
+    tag: 'FABRIC 1.21.11',
+    description: '自动左键客户端模组，适用于 1.21.11 Fabric。',
+    file: '自动左键 -1.21.11-fabric.jar',
+    icon: 'grid',
+  },
+  {
+    name: '强化书整理',
+    tag: 'FABRIC 1.21.11',
+    description: '整理强化书相关内容的客户端模组，适用于 1.21.11 Fabric。',
+    file: '[强化书整理]book_sorter-1.4.0.jar',
+    icon: 'book',
+  },
+].map((mod) => ({
+  ...mod,
+  href: `/mods/${encodeURIComponent(mod.file)}`,
+}));
+---
+
+<BaseLayout
+  title="获取 Mod · 33生存"
+  description="33生存使用的 Fabric 1.21.11 客户端模组下载。"
+>
+  <section class="mods-hero">
+    <div class="container">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>CLIENT MODS</p>
+      <h1>获取 <span class="title-mark">Mod</span></h1>
+      <p>
+        33生存使用的 Fabric 1.21.11 客户端模组。下载后放入对应版本的 mods 文件夹即可，服务器端不强制安装。
+      </p>
+    </div>
+  </section>
+
+  <section class="section mods-section">
+    <div class="container">
+      <div class="mod-grid">
+        {mods.map((mod) => (
+          <article class="mod-card">
+            <div class="mod-card-top">
+              <div class="mod-icon" aria-hidden="true">
+                {mod.icon === 'grid' ? (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 7h14v10H5z"></path>
+                    <path d="M12 7v10M5 12h14"></path>
+                  </svg>
+                ) : (
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 4h9l3 3v13H6z"></path>
+                    <path d="M9 11h6M9 15h6"></path>
+                  </svg>
+                )}
+              </div>
+              <span class="mod-tag">{mod.tag}</span>
+            </div>
+            <h2>{mod.name}</h2>
+            <p>{mod.description}</p>
+            <div class="mod-file">{mod.file}</div>
+            <a class="button button-primary" href={mod.href} download={mod.file}>
+              下载 .jar
+            </a>
+          </article>
+        ))}
+      </div>
+      <div class="note-box mod-note">
+        <strong>提示：</strong>以上模组仅适用于 Java 1.21.11 Fabric；下载前确认客户端版本与 Fabric 版本一致。
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .mods-hero {
+    padding: 78px 0 34px;
+  }
+
+  .mods-hero h1 {
+    margin: 0 0 16px;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .mods-hero p {
+    max-width: 720px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .mods-section {
+    padding-top: 26px;
+  }
+
+  .mod-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .mod-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 330px;
+    padding: 26px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .mod-card::before {
+    content: '';
+    position: absolute;
+    top: -70px;
+    right: -70px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.14) 0%, rgba(52, 211, 153, 0) 70%);
+  }
+
+  .mod-card-top {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .mod-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    color: var(--primary);
+    background: rgba(52, 211, 153, 0.1);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+  }
+
+  .mod-tag {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .mod-card h2 {
+    margin: 20px 0 8px;
+    font-size: 26px;
+    letter-spacing: -0.03em;
+  }
+
+  .mod-card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .mod-file {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    word-break: break-all;
+  }
+
+  .mod-card .button {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  .mod-note {
+    margin-top: 18px;
+  }
+
+  @media (max-width: 820px) {
+    .mod-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

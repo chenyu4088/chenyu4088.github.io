@@ -6,6 +6,7 @@ const path = Astro.url.pathname;
 const isHome = path === '/' || path === '';
 const isGuide = path.startsWith('/guide');
 const isDownload = path.startsWith('/download');
+const isMods = path.startsWith('/mods');
 ---
 
 <header class="site-header" data-header>
@@ -39,6 +40,13 @@ const isDownload = path.startsWith('/download');
         aria-current={isDownload ? 'page' : undefined}
       >
         下载启动器
+      </a>
+      <a
+        href="/mods"
+        class:list={['nav-link', { 'is-active': isMods }]}
+        aria-current={isMods ? 'page' : undefined}
+      >
+        获取 Mod
       </a>
       <a
         href="https://license.mc33.top/"

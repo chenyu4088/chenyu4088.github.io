@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import CopyButton from '../components/CopyButton.astro';
+import AnnouncementBoard from '../components/AnnouncementBoard.astro';
 import { site } from '../data/site';
 ---
 
@@ -49,43 +50,7 @@ import { site } from '../data/site';
         <div class="floating-block block-b" aria-hidden="true"></div>
         <div class="floating-block block-c" aria-hidden="true"></div>
 
-        <div class="server-card">
-          <div class="server-card-top">
-            <span class="window-dots"><i></i><i></i><i></i></span>
-            <span class="mono">mc33.top</span>
-          </div>
-
-          <div class="server-card-body">
-            <div class="server-label">SERVER ADDRESS</div>
-
-            <div class="server-ip-row">
-              <code>mc33.top</code>
-              <CopyButton value="mc33.top" label="复制" />
-            </div>
-
-            <div class="server-stats">
-              <div>
-                <span>版本</span>
-                <strong>{site.version}</strong>
-              </div>
-              <div>
-                <span>类型</span>
-                <strong>生存</strong>
-              </div>
-              <div>
-                <span>客户端</span>
-                <strong>原版</strong>
-              </div>
-            </div>
-
-            <div class="server-status-row">
-              <StatusBadge />
-              <span class="mono">java edition</span>
-            </div>
-          </div>
-
-          <div class="server-card-glow"></div>
-        </div>
+        <AnnouncementBoard />
       </div>
     </div>
   </section>
