@@ -40,7 +40,7 @@ import { guideSearchIndex } from '../data/guide-search';
               <a href="#commands-basic">基础</a>
               <a href="#commands-teleport">传送</a>
               <a href="#commands-economy">经济商店</a>
-              <a href="#commands-social">技能公会</a>
+              <a href="#commands-social">公会</a>
               <a href="#commands-welfare">福利外观</a>
               <a href="#commands-other">其他</a>
             </div>
@@ -85,7 +85,6 @@ import { guideSearchIndex } from '../data/guide-search';
             <div class="guide-nav-sub" data-guide-group-panel>
               <a href="#tool-soulspace">灵魂空间</a>
               <a href="#tool-enchant-transfer">附魔转移</a>
-              <a href="#tool-anvil-reset">铁砧惩罚重置</a>
               <a href="#tool-copy-protection">复制保护</a>
               <a href="#soulbound">灵魂绑定</a>
             </div>
@@ -245,19 +244,12 @@ import { guideSearchIndex } from '../data/guide-search';
               <tr><td><code>/spawn</code> / <code>/back</code></td><td>出生点/回上次位置</td></tr>
               <tr><td><code>/home [名字]</code> / <code>/sethome [名字]</code></td><td>回家/设置家</td></tr>
               <tr><td><code>/delhome [名字]</code> / <code>/homes</code></td><td>删家/家列表</td></tr>
-              <tr><td><code>/warp [名字]</code> / <code>/warps</code></td><td>服务器地标/列表</td></tr>
-              <tr><td><code>/top</code> / <code>/jump</code> / <code>/thru</code></td><td>到最高点/跳上/穿墙</td></tr>
-              <tr><td><code>/unstuck</code></td><td>移出卡住位置</td></tr>
+              <tr><td><code>/warps</code></td><td>服务器地标列表</td></tr>
               <tr><td><code>/balance</code> / <code>/pay &lt;玩家&gt; &lt;金额&gt;</code></td><td>余额/转账</td></tr>
-              <tr><td><code>/baltop</code> / <code>/cheque &lt;金额&gt;</code></td><td>财富榜/支票</td></tr>
-              <tr><td><code>/msg &lt;玩家&gt; &lt;消息&gt;</code> / <code>/reply &lt;消息&gt;</code></td><td>私聊/回复</td></tr>
-              <tr><td><code>/mail</code> / <code>/ignore &lt;玩家&gt;</code></td><td>邮件/屏蔽</td></tr>
-              <tr><td><code>/afk</code> / <code>/near</code> / <code>/list</code></td><td>暂离/附近/在线列表</td></tr>
-              <tr><td><code>/ping</code> / <code>/playtime</code> / <code>/seen &lt;玩家&gt;</code></td><td>延迟/在线时长/最后在线</td></tr>
-              <tr><td><code>/kit</code> / <code>/kits</code></td><td>套件</td></tr>
-              <tr><td><code>/anvil</code> / <code>/workbench</code> / <code>/enderchest</code></td><td>铁砧/工作台/末影箱</td></tr>
-              <tr><td><code>/craft</code> / <code>/trash</code> / <code>/hat</code></td><td>合成/垃圾桶/戴帽子</td></tr>
-              <tr><td><code>/sit</code> / <code>/lay</code> / <code>/head</code></td><td>坐下/躺下/头颅</td></tr>
+              <tr><td><code>/baltop</code></td><td>财富榜</td></tr>
+              <tr><td><code>/mail</code></td><td>邮件</td></tr>
+              <tr><td><code>/kit</code></td><td>套件</td></tr>
+              <tr><td><code>/trash</code></td><td>垃圾桶</td></tr>
             </tbody>
           </table>
         </div>
@@ -272,8 +264,6 @@ import { guideSearchIndex } from '../data/guide-search';
               <tr><td><code>/tpa &lt;玩家&gt;</code></td><td>请求传送到对方</td></tr>
               <tr><td><code>/tpahere &lt;玩家&gt;</code></td><td>请求对方传送到你</td></tr>
               <tr><td><code>/tpaccept [玩家]</code> / <code>/tpdeny [玩家]</code></td><td>接受/拒绝</td></tr>
-              <tr><td><code>/tpcancel [玩家]</code></td><td>取消自己发出的请求</td></tr>
-              <tr><td><code>/tptoggle</code></td><td>开关接收请求</td></tr>
             </tbody>
           </table>
         </div>
@@ -285,9 +275,7 @@ import { guideSearchIndex } from '../data/guide-search';
             <tbody>
               <tr><td><code>/plw</code></td><td>打开玩家地标界面</td></tr>
               <tr><td><code>/plw list</code></td><td>地标列表</td></tr>
-              <tr><td><code>/plw tp &lt;地标&gt;</code></td><td>传送到地标</td></tr>
-              <tr><td><code>/plw create &lt;名字&gt;</code></td><td>创建地标</td></tr>
-              <tr><td><code>/plw delete &lt;名字&gt;</code></td><td>删除自己的地标</td></tr>
+
             </tbody>
           </table>
         </div>
@@ -324,15 +312,8 @@ import { guideSearchIndex } from '../data/guide-search';
             <thead><tr><th>命令</th><th>作用</th></tr></thead>
             <tbody>
               <tr><td><code>/qs</code></td><td>商店帮助（别名 /chestshop、/cshop）</td></tr>
-              <tr><td><code>/qs create &lt;价格&gt;</code></td><td>看着箱子创建商店</td></tr>
               <tr><td><code>/qs buy</code> / <code>/qs sell</code></td><td>切换收购/出售模式</td></tr>
-              <tr><td><code>/qs price &lt;价格&gt;</code> / <code>/qs amount &lt;数量&gt;</code></td><td>改价格/交易数量</td></tr>
               <tr><td><code>/qs find &lt;物品&gt;</code></td><td>搜索附近商店</td></tr>
-              <tr><td><code>/qs info</code> / <code>/qs remove</code></td><td>查看/删除商店</td></tr>
-              <tr><td><code>/qs transfer &lt;玩家&gt;</code></td><td>转让商店</td></tr>
-              <tr><td><code>/qs history</code> / <code>/qs income</code></td><td>交易记录/收入</td></tr>
-              <tr><td><code>/qs item</code> / <code>/qs size</code> / <code>/qs benefit</code></td><td>商品/容量/收益</td></tr>
-              <tr><td><code>/qs lock</code> / <code>/qs freeze</code></td><td>锁定/冻结商店</td></tr>
             </tbody>
           </table>
         </div>
@@ -353,22 +334,6 @@ import { guideSearchIndex } from '../data/guide-search';
       </div>
 
       <div class="command-panel" id="commands-social" role="tabpanel" data-command-panel="social">
-        <h3>技能</h3>
-        <div class="command-table-wrap">
-          <table class="command-table">
-            <thead><tr><th>命令</th><th>作用</th></tr></thead>
-            <tbody>
-              <tr><td><code>/stats</code> / <code>/mctop</code> / <code>/mcrank</code></td><td>技能/排行/自己的排名</td></tr>
-              <tr><td><code>/mmopower</code> / <code>/mcability</code></td><td>总能力/开关技能</td></tr>
-              <tr><td><code>/mccooldown</code> / <code>/notify</code></td><td>冷却/提示</td></tr>
-              <tr><td><code>/party</code> / <code>/ptp</code> / <code>/pc</code></td><td>队伍/传送/队伍聊天</td></tr>
-              <tr><td><code>/mining</code> / <code>/woodcutting</code> / <code>/excavation</code></td><td>查看对应技能</td></tr>
-              <tr><td><code>/herbalism</code> / <code>/fishing</code> / <code>/repair</code></td><td>查看对应技能</td></tr>
-              <tr><td><code>/swords</code> / <code>/axes</code> / <code>/archery</code></td><td>查看战斗技能</td></tr>
-            </tbody>
-          </table>
-        </div>
-
         <h3>公会</h3>
         <div class="command-table-wrap">
           <table class="command-table">
@@ -378,8 +343,7 @@ import { guideSearchIndex } from '../data/guide-search';
               <tr><td><code>/plg create &lt;名称&gt;</code> / <code>invite &lt;玩家&gt;</code></td><td>创建/邀请</td></tr>
               <tr><td><code>/plg accept &lt;公会&gt;</code> / <code>leave</code></td><td>接受/离开</td></tr>
               <tr><td><code>/plg info</code> / <code>list</code> / <code>chat</code></td><td>信息/列表/聊天</td></tr>
-              <tr><td><code>/plg home</code> / <code>sethome</code></td><td>公会家</td></tr>
-              <tr><td><code>/plg deposit &lt;金额&gt;</code> / <code>withdraw &lt;金额&gt;</code></td><td>公会资金</td></tr>
+              <tr><td><code>/plg home</code> / <code>/plg sethome</code></td><td>公会家/设置公会家</td></tr>
             </tbody>
           </table>
         </div>
@@ -652,7 +616,7 @@ import { guideSearchIndex } from '../data/guide-search';
           <h3>挑战中注意</h3>
           <ul>
             <li>有人中途离开（含掉线），整队判负</li>
-            <li>副本内默认拦截 <code>tp/tpa/home/warp/spawn/back</code> 等传送</li>
+            <li>副本内默认拦截传送类指令</li>
             <li>要离开副本，用 <code>/cdm leave</code></li>
           </ul>
         </article>
@@ -978,7 +942,7 @@ import { guideSearchIndex } from '../data/guide-search';
       </div>
 
       <div class="note-box">
-        <strong>注意：</strong>以上是领地玩家命令，<code>/resadmin</code>、<code>/res removeall</code>、<code>/res setall</code> 等管理命令不写入。领地数量、范围、价格、子领地和 flag 是否可用，以 <code>/res limits</code>、<code>/res help</code> 和服务器提示为准；不要破坏他人领地。
+        <strong>注意：</strong>以上只列领地玩家命令。领地数量、范围、价格、子领地和 flag 是否可用，以 <code>/res limits</code>、<code>/res help</code> 和服务器提示为准；不要破坏他人领地。
       </div>
     </section>
     <section class="guide-section" data-reveal id="plot">
@@ -1002,7 +966,7 @@ import { guideSearchIndex } from '../data/guide-search';
           <ul>
             <li><code>/plot add &lt;玩家&gt;</code> 添加共同建造</li>
             <li><code>/plot remove &lt;玩家&gt;</code> 移除成员</li>
-            <li><code>/plot merge &lt;方向&gt;</code> 合并相邻地皮</li>
+
           </ul>
         </article>
       </div>
@@ -1018,8 +982,6 @@ import { guideSearchIndex } from '../data/guide-search';
             <tr><td><code>/plot list</code></td><td>查看自己的地皮</td></tr>
             <tr><td><code>/plot add &lt;玩家&gt;</code></td><td>添加共同建造成员</td></tr>
             <tr><td><code>/plot remove &lt;玩家&gt;</code></td><td>移除成员</td></tr>
-            <tr><td><code>/plot merge &lt;方向&gt;</code></td><td>合并相邻地皮</td></tr>
-            <tr><td><code>/plot visit &lt;玩家&gt;</code></td><td>访问别人的地皮</td></tr>
             <tr><td><code>/plot info</code></td><td>查看当前地皮信息</td></tr>
             <tr><td><code>/plot help</code></td><td>查看本服地皮命令</td></tr>
           </tbody>
@@ -1027,7 +989,7 @@ import { guideSearchIndex } from '../data/guide-search';
       </div>
 
       <div class="note-box">
-        <strong>注意：</strong>以上是地皮系统常见命令。33生存 的领取数量、合并范围和权限以服务器实际规则为准；如果 <code>/plot help</code> 没反应，请以地皮区告示/菜单为准。
+        <strong>注意：</strong>以上是地皮系统常见命令。33生存 的领取数量和权限以服务器实际规则为准；如果 <code>/plot help</code> 没反应，请以地皮区告示/菜单为准。
       </div>
     </section>
     <section class="guide-section" data-reveal id="tools">
@@ -1051,12 +1013,6 @@ import { guideSearchIndex } from '../data/guide-search';
           </p>
           <p>
             查看记录用 <code>/et history</code>，查看统计用 <code>/et stats</code>。
-          </p>
-        </article>
-        <article class="guide-card" id="tool-anvil-reset">
-          <h3>铁砧惩罚重置</h3>
-          <p>
-            手持提示“过于昂贵”的物品，输入 <code>/apr</code>，按聊天栏提示完成重置。费用、次数和可重置条件以游戏内提示为准。
           </p>
         </article>
         <article class="guide-card" id="tool-copy-protection">
@@ -1128,8 +1084,8 @@ import { guideSearchIndex } from '../data/guide-search';
           <p>优先到 QQ 群 {site.qqGroup} 的群文件下载；也可以看 <a href="/download">下载启动器</a> 页面。</p>
         </details>
         <details class="faq-item">
-          <summary>死亡惩罚 / 铁砧重置开放吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
-          <p>死亡惩罚已开放：每次死亡扣除 50 级经验，死亡掉落保护已开启；蟠桃血量超过 200 时，死亡会损失一部分蟠桃血量。铁砧惩罚重置使用 <code>/apr</code>，具体费用以游戏内提示为准。</p>
+          <summary>死亡惩罚开放吗？<span class="faq-plus" aria-hidden="true">+</span></summary>
+          <p>死亡惩罚已开放：每次死亡扣除 50 级经验，死亡掉落保护已开启；蟠桃血量超过 200 时，死亡会损失一部分蟠桃血量。</p>
         </details>
       </div>
 
