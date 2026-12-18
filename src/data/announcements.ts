@@ -11,19 +11,21 @@ export const announcements: Announcement[] = [
     tag: '置顶',
     pinned: true,
     date: '2026-12-18',
-    title: '33生存 1.21.11 长期生存服开放中',
-    description: '服务器地址 mc33.top，原版客户端即可进入。',
+    title: '服务器规则',
+    description: '禁熊，禁开挂，服务器已接入反作弊和AI审核',
+  },
+  {
+    tag: '活动',
+    date: '2026-12-18',
+    title: '圣诞节活动',
+    description:
+      '圣诞节当天在线满6小时可获得圣诞限定翅膀，全天限时飞行！\n12/25-12/31 开放限时可兑换圣诞套装、武器',
   },
   {
     tag: '更新',
     date: '2026-12-18',
-    title: '官网迁移至 Cloudflare Worker',
-    description: '访问更稳定，下载与指南入口保持不变。',
-  },
-  {
-    tag: '提示',
-    date: '2026-12-18',
-    title: 'Mod 获取页已加入导航',
-    description: 'Fabric 1.21.11 客户端模组可在新页面获取。',
+    title: '邀请系统全面上线',
+    description:
+      '指令/invite打开面板，邀请新玩家完成任务\n可获得丰厚奖励(鲨鱼帽子、鲨鱼尾巴)',
   },
 ];

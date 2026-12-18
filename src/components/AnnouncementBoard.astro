@@ -174,6 +174,7 @@ const featured = announcements.slice(0, 3);
     color: #a8cbbb;
     font-size: 12px;
     line-height: 1.65;
+    white-space: pre-line;
   }
 
   .ann-more {
@@ -203,5 +204,66 @@ const featured = announcements.slice(0, 3);
     color: #e8f7f0;
     font-family: var(--font-mono);
     font-size: 13px;
+  }
+
+  :global([data-theme='light']) .ann-panel {
+    border-color: rgba(5, 150, 105, 0.28);
+    background: linear-gradient(155deg, #ffffff 0%, #eaf7f0 100%);
+    color: var(--text);
+    box-shadow: 0 20px 60px rgba(6, 78, 59, 0.12), 0 0 40px rgba(5, 150, 105, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  :global([data-theme='light']) .ann-panel::after {
+    background: radial-gradient(circle, rgba(5, 150, 105, 0.1) 0%, rgba(5, 150, 105, 0) 70%);
+  }
+
+  :global([data-theme='light']) .ann-top {
+    border-bottom-color: rgba(5, 150, 105, 0.18);
+    background: linear-gradient(90deg, rgba(5, 150, 105, 0.12) 0%, rgba(5, 150, 105, 0.03) 100%);
+    color: #087f5b;
+  }
+
+  :global([data-theme='light']) .ann-kicker {
+    color: var(--muted);
+  }
+
+  :global([data-theme='light']) .ann-title {
+    color: var(--text);
+  }
+
+  :global([data-theme='light']) .ann-item {
+    border-top-color: rgba(5, 150, 105, 0.12);
+  }
+
+  :global([data-theme='light']) .ann-item.is-pinned {
+    border-color: rgba(5, 150, 105, 0.24);
+    border-left-color: var(--primary);
+    background: linear-gradient(90deg, rgba(5, 150, 105, 0.08) 0%, rgba(5, 150, 105, 0.01) 100%);
+  }
+
+  :global([data-theme='light']) .ann-pill.muted {
+    color: var(--muted);
+    background: var(--bg-soft);
+  }
+
+  :global([data-theme='light']) .ann-date {
+    color: var(--muted);
+  }
+
+  :global([data-theme='light']) .ann-item.is-pinned h3 {
+    color: var(--text);
+  }
+
+  :global([data-theme='light']) .ann-item p {
+    color: var(--muted);
+  }
+
+  :global([data-theme='light']) .ann-footer {
+    border-top-color: rgba(5, 150, 105, 0.14);
+    color: var(--muted);
+  }
+
+  :global([data-theme='light']) .ann-footer strong {
+    color: var(--text);
   }
 </style>
