@@ -40,7 +40,7 @@ import { guideSearchIndex } from '../data/guide-search';
               <a href="#commands-basic">基础</a>
               <a href="#commands-teleport">传送</a>
               <a href="#commands-economy">经济商店</a>
-              <a href="#commands-social">公会</a>
+              <a href="#commands-social">技能公会</a>
               <a href="#commands-welfare">福利外观</a>
               <a href="#commands-other">其他</a>
             </div>
@@ -86,6 +86,7 @@ import { guideSearchIndex } from '../data/guide-search';
               <a href="#tool-soulspace">灵魂空间</a>
               <a href="#tool-enchant-transfer">附魔转移</a>
               <a href="#tool-copy-protection">复制保护</a>
+              <a href="#tool-coreprotect">方块记录</a>
               <a href="#soulbound">灵魂绑定</a>
             </div>
           </div>
@@ -264,6 +265,7 @@ import { guideSearchIndex } from '../data/guide-search';
               <tr><td><code>/tpa &lt;玩家&gt;</code></td><td>请求传送到对方</td></tr>
               <tr><td><code>/tpahere &lt;玩家&gt;</code></td><td>请求对方传送到你</td></tr>
               <tr><td><code>/tpaccept [玩家]</code> / <code>/tpdeny [玩家]</code></td><td>接受/拒绝</td></tr>
+              <tr><td><code>/tpaall</code></td><td>请求所有玩家传送到你这里</td></tr>
             </tbody>
           </table>
         </div>
@@ -312,8 +314,17 @@ import { guideSearchIndex } from '../data/guide-search';
             <thead><tr><th>命令</th><th>作用</th></tr></thead>
             <tbody>
               <tr><td><code>/qs</code></td><td>商店帮助（别名 /chestshop、/cshop）</td></tr>
+              <tr><td><code>/qs create &lt;价格&gt;</code> / <code>/qs remove</code></td><td>创建 / 删除自己的箱子商店</td></tr>
               <tr><td><code>/qs buy</code> / <code>/qs sell</code></td><td>切换收购/出售模式</td></tr>
-              <tr><td><code>/qs find &lt;物品&gt;</code></td><td>搜索附近商店</td></tr>
+              <tr><td><code>/qs price &lt;价格&gt;</code> / <code>/qs amount &lt;数量&gt;</code></td><td>修改价格 / 单次交易数量</td></tr>
+              <tr><td><code>/qs item</code> / <code>/qs size</code> / <code>/qs toggledisplay</code></td><td>修改商品 / 设置堆叠 / 开关展示</td></tr>
+              <tr><td><code>/qs find &lt;物品&gt;</code> / <code>/qs browse</code> / <code>/qs preview</code></td><td>搜索 / 浏览 / 预览商店</td></tr>
+              <tr><td><code>/qs history</code> / <code>/qs benefit</code> / <code>/qs suggestprice</code></td><td>交易记录 / 收益 / 建议价格</td></tr>
+              <tr><td><code>/qs about</code></td><td>查看 QuickShop 信息</td></tr>
+              <tr><td><code>/qs transfer &lt;玩家&gt;</code> / <code>/qs transferall</code></td><td>转让单个 / 全部商店</td></tr>
+              <tr><td><code>/qs sign</code> / <code>/qs currency</code> / <code>/qs shopnaming</code> / <code>/qs inventory</code></td><td>商店告示牌 / 货币 / 命名 / 库存</td></tr>
+              <tr><td><code>/qs permission</code> / <code>/qs staff</code> / <code>/qs staffall</code></td><td>商店权限 / 员工管理</td></tr>
+              <tr><td><code>/qs fetchmessage</code></td><td>拉取商店消息</td></tr>
             </tbody>
           </table>
         </div>
@@ -334,6 +345,21 @@ import { guideSearchIndex } from '../data/guide-search';
       </div>
 
       <div class="command-panel" id="commands-social" role="tabpanel" data-command-panel="social">
+        <h3>技能</h3>
+        <div class="command-table-wrap">
+          <table class="command-table">
+            <thead><tr><th>命令</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td><code>/mmoinfo</code> / <code>/stats</code> / <code>/mctop</code> / <code>/mcrank</code></td><td>技能信息/排行/自己的排名</td></tr>
+              <tr><td><code>/mmopower</code> / <code>/mcability</code> / <code>/mccooldown</code> / <code>/notify</code></td><td>总能力/技能开关/冷却/提示</td></tr>
+              <tr><td><code>/party</code> / <code>/ptp</code> / <code>/pc</code> / <code>/inspect</code></td><td>组队/传送/队伍聊天/查看玩家</td></tr>
+              <tr><td><code>/mining</code> / <code>/woodcutting</code> / <code>/excavation</code> / <code>/herbalism</code> / <code>/fishing</code> / <code>/repair</code></td><td>采掘、伐木、挖掘、草药、钓鱼、修复技能</td></tr>
+              <tr><td><code>/swords</code> / <code>/axes</code> / <code>/archery</code> / <code>/crossbows</code> / <code>/taming</code> / <code>/tridents</code> / <code>/unarmed</code> / <code>/acrobatics</code></td><td>战斗与杂项技能</td></tr>
+              <tr><td><code>/smelting</code> / <code>/spears</code> / <code>/alchemy</code> / <code>/salvage</code> / <code>/maces</code> / <code>/mclevelupsound</code> / <code>/mcscoreboard</code></td><td>熔炼、炼药等技能与提示</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <h3>公会</h3>
         <div class="command-table-wrap">
           <table class="command-table">
@@ -389,6 +415,7 @@ import { guideSearchIndex } from '../data/guide-search';
               <tr><td>皮肤</td><td><code>/skin</code> / <code>/skin set &lt;正版ID&gt;</code></td><td>皮肤界面/设置皮肤</td></tr>
               <tr><td>皮肤</td><td><code>/skin clear</code> / <code>/skin url &lt;地址&gt;</code></td><td>清除/URL 皮肤</td></tr>
               <tr><td>聊天</td><td><code>/plc</code></td><td>聊天设置</td></tr>
+              <tr><td>聊天</td><td><code>/plc ignore &lt;玩家&gt;</code></td><td>屏蔽玩家聊天</td></tr>
               <tr><td>技能面板</td><td><code>/mmv</code></td><td>技能可视化面板</td></tr>
               <tr><td>钓鱼</td><td><code>/sellfish</code> / <code>/fishingbag</code></td><td>卖鱼/钓鱼背包</td></tr>
               <tr><td>附魔转移</td><td><code>/et</code> / <code>/et history</code> / <code>/et stats</code></td><td>附魔转移/记录/统计</td></tr>
@@ -966,7 +993,7 @@ import { guideSearchIndex } from '../data/guide-search';
           <ul>
             <li><code>/plot add &lt;玩家&gt;</code> 添加共同建造</li>
             <li><code>/plot remove &lt;玩家&gt;</code> 移除成员</li>
-
+            <li><code>/plot deny &lt;玩家&gt;</code> 禁止进入</li>
           </ul>
         </article>
       </div>
@@ -977,11 +1004,13 @@ import { guideSearchIndex } from '../data/guide-search';
             <tr><th>命令</th><th>作用</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>/plot auto</code></td><td>自动领取一块空闲地皮</td></tr>
+            <tr><td><code>/plot auto</code> / <code>/plot claim</code></td><td>自动领取 / 认领地皮</td></tr>
             <tr><td><code>/plot home</code></td><td>返回自己的地皮</td></tr>
             <tr><td><code>/plot list</code></td><td>查看自己的地皮</td></tr>
             <tr><td><code>/plot add &lt;玩家&gt;</code></td><td>添加共同建造成员</td></tr>
             <tr><td><code>/plot remove &lt;玩家&gt;</code></td><td>移除成员</td></tr>
+            <tr><td><code>/plot deny &lt;玩家&gt;</code> / <code>/plot undeny &lt;玩家&gt;</code></td><td>禁止 / 恢复玩家进入</td></tr>
+            <tr><td><code>/plot delete</code></td><td>删除自己的地皮</td></tr>
             <tr><td><code>/plot info</code></td><td>查看当前地皮信息</td></tr>
             <tr><td><code>/plot help</code></td><td>查看本服地皮命令</td></tr>
           </tbody>
@@ -1019,6 +1048,12 @@ import { guideSearchIndex } from '../data/guide-search';
           <h3>复制保护</h3>
           <p>
             入口：<code>/gj</code> 工具菜单 → 复制保护。按界面提示使用；具体保护范围和限制以菜单说明为准。
+          </p>
+        </article>
+        <article class="guide-card" id="tool-coreprotect">
+          <h3>方块记录</h3>
+          <p>
+            输入 <code>/co</code> 打开 CoreProtect 查询入口；具体查询、回调查看等子命令权限以游戏内提示为准。
           </p>
         </article>
       </div>
