@@ -7,6 +7,7 @@ const mods = [
     tag: 'FABRIC 1.21.11',
     description: '自动左键客户端模组，适用于 1.21.11 Fabric。',
     file: '自动左键 -1.21.11-fabric.jar',
+    asset: 'auto-left-click-1.21.11-fabric.jar',
     icon: 'grid',
   },
   {
@@ -14,11 +15,12 @@ const mods = [
     tag: 'FABRIC 1.21.11',
     description: '整理强化书相关内容的客户端模组，适用于 1.21.11 Fabric。',
     file: '[强化书整理]book_sorter-1.4.0.jar',
+    asset: 'book-sorter-1.4.0.jar',
     icon: 'book',
   },
 ].map((mod) => ({
   ...mod,
-  href: `/mods/${encodeURIComponent(mod.file)}`,
+  href: `/mods/${mod.asset}`,
 }));
 ---
 
